@@ -449,4 +449,19 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  @media (max-width: 640px) {
+    .problem-card {
+      padding: 16px 14px;
+      gap: 12px;
+    }
+
+    .sample-ranks {
+      padding: 9px 10px;
+    }
+
+    .friend-meters {
+      padding: 10px 12px;
+    }
+  }
 </style>

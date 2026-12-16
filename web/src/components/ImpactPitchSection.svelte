@@ -270,4 +270,15 @@
       grid-template-columns: minmax(0, 1fr);
     }
   }
+
+  @media (max-width: 640px) {
+    .impact-card,
+    .ready-card {
+      padding: 16px 14px;
+    }
+
+    .tech-appendix {
+      padding: 12px 14px;
+    }
+  }
 </style>

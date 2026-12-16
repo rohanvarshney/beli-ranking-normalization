@@ -153,11 +153,6 @@
   }
 
   @media (max-width: 760px) {
-    .pitch-nav {
-      margin: 0 -12px;
-      padding: 8px 12px;
-    }
-
     .nav-inner {
       flex-wrap: wrap;
       row-gap: 8px;
@@ -167,11 +162,41 @@
       order: 3;
       width: 100%;
       justify-content: space-between;
+      gap: 2px;
+      padding: 2px;
     }
 
     .chapter-pill {
-      padding: 4px 9px;
-      font-size: 0.76rem;
+      padding: 4px 8px;
+      font-size: 0.74rem;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pitch-nav {
+      margin: 0 -12px;
+      padding: 8px 12px;
+    }
+
+    .chapter-pill {
+      padding: 4px 7px;
+      font-size: 0.72rem;
+    }
+  }
+
+  @media (max-width: 400px) {
+    .brand-signature {
+      height: 28px;
+    }
+
+    .github-link {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+    }
+
+    .chapter-pill {
+      padding: 4px 6px;
+      font-size: 0.7rem;
     }
   }
 </style>

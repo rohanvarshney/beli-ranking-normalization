@@ -556,4 +556,22 @@
     border-radius: 9px;
     padding: 8px 10px;
   }
+
+  @media (max-width: 640px) {
+    .sub-card {
+      padding: 14px;
+    }
+
+    .compare-left {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 3px;
+    }
+
+    .tier-line {
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      font-size: 0.78rem;
+    }
+  }
 </style>

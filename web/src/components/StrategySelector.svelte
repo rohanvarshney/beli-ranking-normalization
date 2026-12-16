@@ -307,4 +307,19 @@
       gap: 10px;
     }
   }
+
+  @media (max-width: 640px) {
+    .strategy-card {
+      padding: 14px;
+    }
+
+    .bucket-bar {
+      padding: 12px 14px;
+    }
+
+    .bucket-control {
+      min-width: 0;
+      width: 100%;
+    }
+  }
 </style>

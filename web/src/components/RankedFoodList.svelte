@@ -717,8 +717,37 @@
   }
 
   @media (max-width: 640px) {
+    .list-card {
+      padding: 14px;
+    }
+    .tabs {
+      gap: 3px;
+    }
+    .tab-btn {
+      padding: 4px 7px;
+      font-size: 0.74rem;
+    }
+    .search-input {
+      max-width: none;
+      width: 100%;
+      flex: 1 0 100%;
+    }
     .food-row {
       grid-template-columns: 38px minmax(0, 1fr) auto;
+      gap: 8px;
+      padding: 7px 6px;
+    }
+    .name-col {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+    }
+    .spot-title {
+      max-width: 100%;
+    }
+    .cuisine-tag {
+      font-size: 0.68rem;
+      padding: 0 6px;
     }
     .shift-track {
       display: none;

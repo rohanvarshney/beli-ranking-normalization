@@ -158,4 +158,19 @@
       gap: 10px;
     }
   }
+
+  @media (max-width: 640px) {
+    .hero-cover {
+      padding: 18px 14px 16px;
+      gap: 16px;
+    }
+
+    .hero-lead {
+      font-size: 0.94rem;
+    }
+
+    .pillar-card {
+      padding: 12px 13px;
+    }
+  }
 </style>
