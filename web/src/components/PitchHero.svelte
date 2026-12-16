@@ -3,15 +3,16 @@
     <span class="section-eyebrow">Product Proposal for Beli</span>
     <h1>Make Every Point on Beli Mean Something Again</h1>
     <p class="hero-lead">
-      Beli replaced the industry's anonymous 5-star reviews with head-to-head rankings on your
-      <strong>Been</strong> list. But as lists grow, most diners rate restaurants around the same
-      score, causing score overcrowding that blurs standouts and average spots together. Automatic
-      score calibration unlocks the full 1–10 scale without changing a single rank.
+      Beli's head-to-head ranking is the best way to build a restaurant list. But once a diner logs
+      50+ spots, almost everything crowds into the low 8s—blurring all-time favorites and average
+      weeknight meals together. Automatic score calibration unlocks the full 1–10 scale so every
+      number feels earned, without changing a single rank.
     </p>
 
     <div class="hero-actions">
-      <a class="cta-primary" href="#demo">Try the Live Demo ↓</a>
-      <a class="cta-secondary" href="#problem">Start the 2-Minute Pitch ↓</a>
+      <a class="cta-primary" href="#demo">See It in Action ↓</a>
+      <a class="cta-secondary" href="#problem">Read the 2-Minute Pitch ↓</a>
+      <a class="cta-link" href="#technical">Technical Deep-Dive →</a>
     </div>
   </div>
 
@@ -19,21 +20,21 @@
     <div class="pillar-card">
       <div class="pillar-title">100% Order Locked</div>
       <p class="pillar-copy">
-        Every head-to-head comparison stays untouched from #1 down to #N.
+        Your #1 spot stays #1, and every head-to-head comparison stays untouched.
       </p>
     </div>
 
     <div class="pillar-card">
-      <div class="pillar-title">Fairer Friend &amp; Rec Scores</div>
+      <div class="pillar-title">Apples-to-Apples Friends</div>
       <p class="pillar-copy">
-        Generous raters and tough critics speak the same 1–10 language.
+        Generous raters and tough critics finally speak the same 1–10 language.
       </p>
     </div>
 
     <div class="pillar-card">
-      <div class="pillar-title">Zero Manual Re-Ranking</div>
+      <div class="pillar-title">Zero Extra Taps</div>
       <p class="pillar-copy">
-        Runs automatically in milliseconds, with zero UX friction for diners.
+        Runs quietly in the background—no re-ranking, no new prompts for diners.
       </p>
     </div>
   </div>
@@ -67,10 +68,6 @@
     font-size: 1.03rem;
     line-height: 1.58;
     color: var(--ink-muted);
-  }
-
-  .hero-lead strong {
-    color: var(--ink);
   }
 
   .hero-actions {
@@ -115,6 +112,23 @@
 
   .cta-secondary:hover {
     background: var(--surface-subtle);
+  }
+
+  .cta-link {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+    color: var(--accent);
+    font-size: 0.86rem;
+    font-weight: 700;
+    padding: 6px 4px;
+    transition: opacity 0.14s ease;
+  }
+
+  .cta-link:hover {
+    opacity: 0.78;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .pillar-grid {

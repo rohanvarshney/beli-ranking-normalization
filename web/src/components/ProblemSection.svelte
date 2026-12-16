@@ -90,8 +90,8 @@
     <h2 class="section-title">The 8.2 Traffic Jam</h2>
     <p class="section-lead">
       Diners naturally visit restaurants they expect to enjoy. Once a <strong>Been</strong> list
-      reaches 50–500+ spots, almost everything piles into <em>I liked it!</em> That squeezes
-      all-time favorites and average weeknight spots into the same tiny band.
+      reaches 50–500+ spots, almost everything piles into <em>I liked it!</em>—squeezing
+      once-a-year favorites and average Tuesday takeout into the exact same band.
     </p>
   </div>
 
@@ -99,13 +99,13 @@
     <!-- Card 1: One Diner's Crowded Been List -->
     <article class="problem-card card">
       <div class="card-head">
-        <h3>One Diner's Crowded Been List</h3>
+        <h3>Your List Gets Squished</h3>
         <span class="card-badge num">{crowdedData.tightPct}% of spots in 7.5–9.0</span>
       </div>
 
       <p class="card-copy">
-        On a typical crowded list ({crowdedData.count} spots), half of all restaurants sit inside a
-        <strong>{crowdedData.summary.iqr.toFixed(1)}-point</strong> sliver ({crowdedData.summary.p25.toFixed(1)}–{crowdedData.summary.p75.toFixed(1)}).
+        On a typical {crowdedData.count}-spot list, half of all restaurants get packed into a
+        <strong>{crowdedData.summary.iqr.toFixed(1)}-point</strong> sliver ({crowdedData.summary.p25.toFixed(1)}–{crowdedData.summary.p75.toFixed(1)})—making a #15 date-night spot and a #55 quick lunch look nearly identical.
       </p>
 
       <div class="mini-ruler-wrap" aria-label="Score crowding on the 1 to 10 Beli scale">

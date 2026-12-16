@@ -2,23 +2,25 @@
   import signatureImg from '../assets/freehand-signature-3.png';
 
   export type PitchChapterId = 'problem' | 'proposal' | 'demo' | 'impact' | 'ship';
+  export type AppPage = 'home' | 'technical';
 
   type Props = {
     activeSection: PitchChapterId;
+    activePage: AppPage;
   };
 
-  let { activeSection }: Props = $props();
+  let { activeSection, activePage }: Props = $props();
 
   const CHAPTERS: { id: PitchChapterId; label: string; href: string }[] = [
     { id: 'problem', label: 'Problem', href: '#problem' },
-    { id: 'proposal', label: 'Proposal', href: '#proposal' },
+    { id: 'proposal', label: 'Solution', href: '#proposal' },
     { id: 'demo', label: 'Live Demo', href: '#demo' },
     { id: 'impact', label: 'Impact', href: '#impact' },
-    { id: 'ship', label: 'Ship It', href: '#ship' },
+    { id: 'ship', label: 'Rollout', href: '#ship' },
   ];
 </script>
 
-<nav class="pitch-nav" aria-label="Pitch deck chapters">
+<nav class="pitch-nav" aria-label="Site navigation">
   <div class="nav-inner">
     <a
       class="brand-home-link"
@@ -30,16 +32,31 @@
     </a>
 
     <div class="chapter-pills">
-      {#each CHAPTERS as ch (ch.id)}
-        <a
-          class="chapter-pill"
-          class:active={activeSection === ch.id}
-          href={ch.href}
-          aria-current={activeSection === ch.id ? 'location' : undefined}
-        >
-          {ch.label}
-        </a>
-      {/each}
+      {#if activePage === 'home'}
+        {#each CHAPTERS as ch (ch.id)}
+          <a
+            class="chapter-pill"
+            class:active={activeSection === ch.id}
+            href={ch.href}
+            aria-current={activeSection === ch.id ? 'location' : undefined}
+          >
+            {ch.label}
+          </a>
+        {/each}
+      {:else}
+        <a class="chapter-pill" href="#pitch">← Product Pitch</a>
+      {/if}
+
+      <span class="nav-divider" aria-hidden="true"></span>
+
+      <a
+        class="chapter-pill"
+        class:active={activePage === 'technical'}
+        href="#technical"
+        aria-current={activePage === 'technical' ? 'page' : undefined}
+      >
+        Technical
+      </a>
     </div>
 
     <a
@@ -130,6 +147,14 @@
     background: var(--accent-soft);
     color: var(--accent);
     font-weight: 700;
+  }
+
+  .nav-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--border-strong);
+    margin: 0 2px;
+    flex-shrink: 0;
   }
 
   .github-link {

@@ -1,15 +1,11 @@
-<script lang="ts">
-  import { STRATEGY_LIST } from '../lib/foodInsights';
-</script>
-
 <!-- Slide 4: Product Impact -->
 <section id="impact" class="pitch-section">
   <div class="section-head">
     <span class="section-eyebrow">04 · Product Impact</span>
     <h2 class="section-title">Four wins across the Beli app</h2>
     <p class="section-lead">
-      Calibrating scores behind the scenes makes every existing Beli surface (personal lists,
-      friend feeds, and personalized recommendations) sharper without changing how diners log a meal.
+      Calibrating scores behind the scenes makes every Beli surface—personal lists, friend feeds,
+      and personalized recommendations—sharper without changing how diners log a meal.
     </p>
   </div>
 
@@ -25,7 +21,7 @@
     <article class="impact-card card">
       <h3>Smarter Rec Scores</h3>
       <p>
-        Feeding calibrated user scores into Beli's recommendation model removes individual
+        Feeding calibrated user scores into Beli's recommendation engine removes personal
         rating-style bias and sharpens predictions for spots a diner hasn't tried yet.
       </p>
     </article>
@@ -48,73 +44,56 @@
   </div>
 </section>
 
-<!-- Slide 5: Ready to Ship -->
+<!-- Slide 5: Rollout -->
 <section id="ship" class="pitch-section">
   <div class="section-head">
-    <span class="section-eyebrow">05 · Ready to Ship</span>
+    <span class="section-eyebrow">05 · Rollout</span>
     <h2 class="section-title">Built to drop in without touching Beli's core UX</h2>
     <p class="section-lead">
-      No database migrations, no new prompts when logging a restaurant, and zero risk to
+      No new prompts when logging a restaurant, no manual re-ranking for users, and zero risk to
       head-to-head ranking order.
     </p>
   </div>
 
   <div class="readiness-grid">
     <div class="ready-card card">
-      <div class="ready-title">Runs in milliseconds</div>
+      <div class="ready-title">Instant &amp; Invisible</div>
       <p>
-        <code>O(n log n)</code> runtime and <code>O(n)</code> memory, calibrating a 500-spot list
-        instantaneously on the fly.
+        Calibrates even a 500-spot list in the blink of an eye on the fly, with zero lag for
+        diners.
       </p>
     </div>
 
     <div class="ready-card card">
-      <div class="ready-title">Non-destructive &amp; reversible</div>
+      <div class="ready-title">Reversible &amp; A/B Ready</div>
       <p>
-        Raw scores and head-to-head order remain untouched; calibration is purely deterministic and
-        easy to A/B test.
+        Original ranks and raw scores stay untouched, making it safe to test on a small slice of
+        users first.
       </p>
     </div>
 
     <div class="ready-card card">
-      <div class="ready-title">Production SDKs included</div>
+      <div class="ready-title">Ready for Engineering</div>
       <p>
-        Cross-language Python &amp; Go packages with full order-preservation test suites ready to
-        inspect today.
+        Includes working Python &amp; Go packages with full order-preservation guarantees—ready to
+        inspect on the Technical page.
       </p>
     </div>
   </div>
 
-  <details class="tech-appendix card">
-    <summary>Technical Appendix: Algorithms &amp; Guarantees</summary>
-    <div class="appendix-body">
-      <p>
-        <strong>Monotonicity guarantee:</strong> Every strategy maps input scores onto
-        <code class="tech-term">(1.0, 10.0]</code> while guaranteeing
-        <code class="tech-term">raw_a &lt; raw_b ⇒ new_a ≤ new_b</code> across all pairs, with
-        deterministic tie handling.
-      </p>
-      <ul class="appendix-list">
-        {#each STRATEGY_LIST as item (item.id)}
-          <li>
-            <code class="tech-term">{item.code}</code> (<strong>{item.title}</strong>):
-            {item.techDetail}
-          </li>
-        {/each}
-      </ul>
-    </div>
-  </details>
-
   <footer class="pitch-footer">
     <a class="footer-btn secondary" href="#demo">Back to Live Demo ↑</a>
-    <a
-      class="footer-btn primary"
-      href="https://github.com/rohanvarshney/beli-ranking-normalization"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Explore Python &amp; Go SDK on GitHub ↗
-    </a>
+    <div class="footer-right">
+      <a class="footer-btn secondary" href="#technical">Technical Deep-Dive →</a>
+      <a
+        class="footer-btn primary"
+        href="https://github.com/rohanvarshney/beli-ranking-normalization"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        View on GitHub ↗
+      </a>
+    </div>
   </footer>
 </section>
 
@@ -167,63 +146,6 @@
     color: var(--ink);
   }
 
-  .ready-card code {
-    font-family: var(--font-mono);
-    font-size: 0.78rem;
-    color: var(--ink);
-  }
-
-  .tech-appendix {
-    padding: 14px 18px;
-  }
-
-  .tech-appendix summary {
-    cursor: pointer;
-    font-size: 0.86rem;
-    font-weight: 700;
-    color: var(--ink);
-    list-style: none;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .tech-appendix summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .tech-appendix summary::after {
-    content: '+';
-    font-size: 1.05rem;
-    color: var(--ink-muted);
-  }
-
-  .tech-appendix[open] summary::after {
-    content: '−';
-  }
-
-  .appendix-body {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px dashed var(--border);
-    display: grid;
-    gap: 10px;
-    font-size: 0.83rem;
-    line-height: 1.5;
-    color: var(--ink-muted);
-  }
-
-  .appendix-body p {
-    margin: 0;
-  }
-
-  .appendix-list {
-    margin: 0;
-    padding-left: 18px;
-    display: grid;
-    gap: 6px;
-  }
-
   .pitch-footer {
     display: flex;
     flex-wrap: wrap;
@@ -231,6 +153,13 @@
     justify-content: space-between;
     gap: 12px;
     padding-top: 8px;
+  }
+
+  .footer-right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
   }
 
   .footer-btn {
@@ -275,10 +204,6 @@
     .impact-card,
     .ready-card {
       padding: 16px 14px;
-    }
-
-    .tech-appendix {
-      padding: 12px 14px;
     }
   }
 </style>

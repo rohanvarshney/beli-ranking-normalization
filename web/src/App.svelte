@@ -3,10 +3,11 @@
   import ImpactPitchSection from './components/ImpactPitchSection.svelte';
   import ImpactSummary from './components/ImpactSummary.svelte';
   import PitchHero from './components/PitchHero.svelte';
-  import PitchNav, { type PitchChapterId } from './components/PitchNav.svelte';
+  import PitchNav, { type AppPage, type PitchChapterId } from './components/PitchNav.svelte';
   import ProblemSection from './components/ProblemSection.svelte';
   import RankedFoodList from './components/RankedFoodList.svelte';
   import StrategySelector from './components/StrategySelector.svelte';
+  import TechnicalPage from './components/TechnicalPage.svelte';
   import { createProgressStepper } from './lib/animation';
   import {
     buildDatasetOptions,
@@ -33,9 +34,16 @@
   let speedMs = $state(4000);
   let progress = $state(1);
   let playing = $state(false);
+  const getPageFromHash = (): AppPage => {
+    if (typeof window === 'undefined') return 'home';
+    const hash = window.location.hash.toLowerCase();
+    return hash === '#technical' || hash === '#/technical' ? 'technical' : 'home';
+  };
+
   let hoveredId = $state<string | null>(null);
   let selectedId = $state<string | null>(null);
   let activeSection = $state<PitchChapterId>('problem');
+  let activePage = $state<AppPage>(getPageFromHash());
 
   const items = $derived(getDatasetItems(users, datasetId, seed));
   const beforeScores = $derived(items.map((x) => x.score));
@@ -59,6 +67,30 @@
   });
 
   $effect(() => {
+    if (typeof window === 'undefined') return;
+    const syncHash = () => {
+      const nextPage = getPageFromHash();
+      const changed = nextPage !== activePage;
+      activePage = nextPage;
+      if (nextPage === 'technical') {
+        window.scrollTo({ top: 0, behavior: 'auto' });
+      } else if (changed) {
+        const targetId = window.location.hash.replace(/^#/, '');
+        if (targetId && targetId !== 'pitch') {
+          requestAnimationFrame(() => {
+            document.getElementById(targetId)?.scrollIntoView({ behavior: 'auto' });
+          });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'auto' });
+        }
+      }
+    };
+    window.addEventListener('hashchange', syncHash);
+    return () => window.removeEventListener('hashchange', syncHash);
+  });
+
+  $effect(() => {
+    if (activePage !== 'home') return;
     const ids: PitchChapterId[] = ['problem', 'proposal', 'demo', 'impact', 'ship'];
     const elements = ids
       .map((id) => document.getElementById(id))
@@ -82,6 +114,13 @@
     for (const el of elements) observer.observe(el);
     return () => observer.disconnect();
   });
+
+  const handleBackToPitch = () => {
+    if (typeof window !== 'undefined') {
+      window.location.hash = '#pitch';
+    }
+    activePage = 'home';
+  };
 
   const stopPlayback = () => {
     stepper?.stop();
@@ -180,118 +219,127 @@
   };
 </script>
 
-<PitchNav {activeSection} />
+<PitchNav {activeSection} {activePage} />
 
 <main>
-  <PitchHero />
+  {#if activePage === 'technical'}
+    <TechnicalPage onBackToPitch={handleBackToPitch} />
+  {:else}
+    <PitchHero />
 
-  <ProblemSection {users} {seed} onTryInDemo={handleTryInDemo} />
+    <ProblemSection {users} {seed} onTryInDemo={handleTryInDemo} />
 
-  <section id="proposal" class="pitch-section">
-    <div class="section-head">
-      <span class="section-eyebrow">02 · The Proposal</span>
-      <h2 class="section-title">Stretch the scores, never the ranks</h2>
-      <p class="section-lead">
-        Keep Beli's head-to-head ranking UX 100% unchanged. Add a lightweight calibration step that
-        spreads a user's scores across the full 1–10 scale, and pick the curve style that best fits
-        Beli's product voice.
-      </p>
-    </div>
+    <section id="proposal" class="pitch-section">
+      <div class="section-head">
+        <span class="section-eyebrow">02 · The Solution</span>
+        <h2 class="section-title">Stretch the scores, never the ranks</h2>
+        <p class="section-lead">
+          Keep Beli's head-to-head ranking flow 100% unchanged. Behind the scenes, Beli gently
+          spreads each diner's crowded scores across the full 1–10 scale—and lets your product team
+          pick the scoring personality that fits Beli best.
+        </p>
+      </div>
 
-    <div class="steps-strip" aria-label="How score calibration works in three steps">
-      <div class="step-card card">
-        <span class="step-num num">1</span>
-        <div>
-          <strong>Rank as usual</strong>
-          <p>Diners still tap <em>I liked it!</em>, <em>It was fine</em>, or <em>I didn't like it</em> and compare spots head-to-head.</p>
+      <div class="steps-strip" aria-label="How score calibration works in three steps">
+        <div class="step-card card">
+          <span class="step-num num">1</span>
+          <div>
+            <strong>Rank as usual</strong>
+            <p>Diners still tap <em>I liked it!</em>, <em>It was fine</em>, or <em>I didn't like it</em> and compare spots head-to-head.</p>
+          </div>
+        </div>
+
+        <div class="step-card card">
+          <span class="step-num num">2</span>
+          <div>
+            <strong>Give scores breathing room</strong>
+            <p>Beli automatically widens crowded clusters across 1–10 while locking every single rank in place.</p>
+          </div>
+        </div>
+
+        <div class="step-card card">
+          <span class="step-num num">3</span>
+          <div>
+            <strong>Make every score count</strong>
+            <p>Personal lists, Friend Scores, and Rec Scores all speak the same clear 1–10 language.</p>
+          </div>
         </div>
       </div>
 
-      <div class="step-card card">
-        <span class="step-num num">2</span>
-        <div>
-          <strong>Calibrate the spread</strong>
-          <p>A deterministic layer stretches crowded clusters across 1–10 while locking every single rank in place.</p>
-        </div>
-      </div>
-
-      <div class="step-card card">
-        <span class="step-num num">3</span>
-        <div>
-          <strong>Unlock clearer scores</strong>
-          <p>Personal lists, Friend Scores, and Rec Scores all speak the same 1–10 language.</p>
-        </div>
-      </div>
-    </div>
-
-    <StrategySelector
-      {strategy}
-      {bucketCount}
-      onSelectStrategy={handleSelectStrategy}
-      onBucketCountChange={handleBucketCountChange}
-    />
-  </section>
-
-  <section id="demo" class="pitch-section">
-    <div class="section-head">
-      <span class="section-eyebrow">03 · Live Demo</span>
-      <h2 class="section-title">Watch a crowded Beli list open up</h2>
-      <p class="section-lead">
-        Pick a diner preset below, hit <strong>Animate</strong> (or drag the slider), and click any
-        restaurant dot or row to follow how its score moves without changing its rank.
-      </p>
-    </div>
-
-    <FoodFlowChart
-      {ranked}
-      {beforeScores}
-      {currentScores}
-      {afterScores}
-      {strategy}
-      {bucketCount}
-      {progress}
-      {playing}
-      {speedMs}
-      {datasetId}
-      {datasetOptions}
-      {seed}
-      {hoveredId}
-      {selectedId}
-      onPlayPause={handlePlayPause}
-      onScrub={handleScrub}
-      onSpeedChange={handleSpeedChange}
-      onDatasetChange={handleDatasetChange}
-      onSeedChange={applyNewSeed}
-      onShuffleSeed={handleShuffleSeed}
-      onHover={(id) => (hoveredId = id)}
-      onSelect={(id) => (selectedId = id)}
-    />
-
-    <div class="details-grid">
-      <RankedFoodList
-        {ranked}
-        {currentScores}
+      <StrategySelector
         {strategy}
+        {bucketCount}
+        onSelectStrategy={handleSelectStrategy}
+        onBucketCountChange={handleBucketCountChange}
+      />
+
+      <p class="tech-nudge">
+        Curious how the math and guarantees work under the hood?
+        <a href="#technical">Read the Technical Deep-Dive →</a>
+      </p>
+    </section>
+
+    <section id="demo" class="pitch-section">
+      <div class="section-head">
+        <span class="section-eyebrow">03 · Live Demo</span>
+        <h2 class="section-title">Watch a crowded Beli list open up</h2>
+        <p class="section-lead">
+          Pick a diner preset below, hit <strong>Animate</strong> (or drag the slider), and click any
+          restaurant dot or row to follow how its score moves without changing its rank.
+        </p>
+      </div>
+
+      <FoodFlowChart
+        {ranked}
+        {beforeScores}
+        {currentScores}
+        {afterScores}
+        {strategy}
+        {bucketCount}
+        {progress}
+        {playing}
+        {speedMs}
+        {datasetId}
+        {datasetOptions}
+        {seed}
         {hoveredId}
         {selectedId}
+        onPlayPause={handlePlayPause}
+        onScrub={handleScrub}
+        onSpeedChange={handleSpeedChange}
+        onDatasetChange={handleDatasetChange}
+        onSeedChange={applyNewSeed}
+        onShuffleSeed={handleShuffleSeed}
         onHover={(id) => (hoveredId = id)}
         onSelect={(id) => (selectedId = id)}
       />
 
-      <ImpactSummary
-        {ranked}
-        {beforeScores}
-        {currentScores}
-        {strategy}
-        {progress}
-        {hoveredId}
-        {selectedId}
-        onSelectStrategy={handleSelectStrategy}
-      />
-    </div>
-  </section>
+      <div class="details-grid">
+        <RankedFoodList
+          {ranked}
+          {currentScores}
+          {strategy}
+          {hoveredId}
+          {selectedId}
+          onHover={(id) => (hoveredId = id)}
+          onSelect={(id) => (selectedId = id)}
+        />
 
-  <ImpactPitchSection />
+        <ImpactSummary
+          {ranked}
+          {beforeScores}
+          {currentScores}
+          {strategy}
+          {progress}
+          {hoveredId}
+          {selectedId}
+          onSelectStrategy={handleSelectStrategy}
+        />
+      </div>
+    </section>
+
+    <ImpactPitchSection />
+  {/if}
 </main>
 
 <style>
@@ -335,6 +383,24 @@
     font-size: 0.82rem;
     line-height: 1.45;
     color: var(--ink-muted);
+  }
+
+  .tech-nudge {
+    margin: 0;
+    font-size: 0.84rem;
+    color: var(--ink-muted);
+  }
+
+  .tech-nudge a {
+    color: var(--accent);
+    font-weight: 700;
+    text-decoration: none;
+    margin-left: 4px;
+  }
+
+  .tech-nudge a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   @media (max-width: 820px) {
