@@ -42,7 +42,7 @@
 
   let hoveredId = $state<string | null>(null);
   let selectedId = $state<string | null>(null);
-  let activeSection = $state<PitchChapterId>('problem');
+  let activeSection = $state<PitchChapterId | null>(null);
   let activePage = $state<AppPage>(getPageFromHash());
 
   const items = $derived(getDatasetItems(users, datasetId, seed));
@@ -91,8 +91,9 @@
 
   $effect(() => {
     if (activePage !== 'home') return;
-    const ids: PitchChapterId[] = ['problem', 'proposal', 'demo', 'impact', 'ship'];
-    const elements = ids
+    const sectionIds: PitchChapterId[] = ['problem', 'proposal', 'demo', 'impact', 'ship'];
+    const observedIds = ['pitch', ...sectionIds];
+    const elements = observedIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
     if (elements.length === 0 || typeof IntersectionObserver === 'undefined') return;
@@ -101,9 +102,11 @@
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            const id = entry.target.id as PitchChapterId;
-            if (ids.includes(id)) {
-              activeSection = id;
+            const id = entry.target.id;
+            if (id === 'pitch') {
+              activeSection = null;
+            } else if (sectionIds.includes(id as PitchChapterId)) {
+              activeSection = id as PitchChapterId;
             }
           }
         }
@@ -223,122 +226,126 @@
 
 <main>
   {#if activePage === 'technical'}
-    <TechnicalPage onBackToPitch={handleBackToPitch} />
+    <div class="page-container tech-container">
+      <TechnicalPage onBackToPitch={handleBackToPitch} />
+    </div>
   {:else}
-    <PitchHero />
+    <PitchHero {users} {seed} />
 
-    <ProblemSection {users} {seed} onTryInDemo={handleTryInDemo} />
+    <div class="page-container">
+      <ProblemSection {users} {seed} onTryInDemo={handleTryInDemo} />
 
-    <section id="proposal" class="pitch-section">
-      <div class="section-head">
-        <span class="section-eyebrow">02 · The Solution</span>
-        <h2 class="section-title">Stretch the scores, never the ranks</h2>
-        <p class="section-lead">
-          Keep Beli's head-to-head ranking flow 100% unchanged. Behind the scenes, Beli gently
-          spreads each diner's crowded scores across the full 1–10 scale—and lets your product team
-          pick the scoring personality that fits Beli best.
-        </p>
-      </div>
+      <section id="proposal" class="pitch-section">
+        <div class="section-head">
+          <span class="section-eyebrow">02 · The Solution</span>
+          <h2 class="section-title">Stretch the scores, never the ranks</h2>
+          <p class="section-lead">
+            Keep Beli's head-to-head ranking flow 100% unchanged. Behind the scenes, Beli gently
+            spreads each diner's crowded scores across the full 1–10 scale—and lets your product team
+            pick the scoring personality that fits Beli best.
+          </p>
+        </div>
 
-      <div class="steps-strip" aria-label="How score calibration works in three steps">
-        <div class="step-card card">
-          <span class="step-num num">1</span>
-          <div>
-            <strong>Rank as usual</strong>
-            <p>Diners still tap <em>I liked it!</em>, <em>It was fine</em>, or <em>I didn't like it</em> and compare spots head-to-head.</p>
+        <div class="steps-strip" aria-label="How score calibration works in three steps">
+          <div class="step-card card">
+            <span class="step-num num">1</span>
+            <div>
+              <strong>Rank as usual</strong>
+              <p>Diners still tap <em>I liked it!</em>, <em>It was fine</em>, or <em>I didn't like it</em> and compare spots head-to-head.</p>
+            </div>
+          </div>
+
+          <div class="step-card card">
+            <span class="step-num num">2</span>
+            <div>
+              <strong>Give scores breathing room</strong>
+              <p>Beli automatically widens crowded clusters across 1–10 while locking every single rank in place.</p>
+            </div>
+          </div>
+
+          <div class="step-card card">
+            <span class="step-num num">3</span>
+            <div>
+              <strong>Make every score count</strong>
+              <p>Personal lists, Friend Scores, and Rec Scores all speak the same clear 1–10 language.</p>
+            </div>
           </div>
         </div>
 
-        <div class="step-card card">
-          <span class="step-num num">2</span>
-          <div>
-            <strong>Give scores breathing room</strong>
-            <p>Beli automatically widens crowded clusters across 1–10 while locking every single rank in place.</p>
-          </div>
-        </div>
-
-        <div class="step-card card">
-          <span class="step-num num">3</span>
-          <div>
-            <strong>Make every score count</strong>
-            <p>Personal lists, Friend Scores, and Rec Scores all speak the same clear 1–10 language.</p>
-          </div>
-        </div>
-      </div>
-
-      <StrategySelector
-        {strategy}
-        {bucketCount}
-        onSelectStrategy={handleSelectStrategy}
-        onBucketCountChange={handleBucketCountChange}
-      />
-
-      <p class="tech-nudge">
-        Curious how the math and guarantees work under the hood?
-        <a href="#technical">Read the Technical Deep-Dive →</a>
-      </p>
-    </section>
-
-    <section id="demo" class="pitch-section">
-      <div class="section-head">
-        <span class="section-eyebrow">03 · Live Demo</span>
-        <h2 class="section-title">Watch a crowded Beli list open up</h2>
-        <p class="section-lead">
-          Pick a diner preset below, hit <strong>Animate</strong> (or drag the slider), and click any
-          restaurant dot or row to follow how its score moves without changing its rank.
-        </p>
-      </div>
-
-      <FoodFlowChart
-        {ranked}
-        {beforeScores}
-        {currentScores}
-        {afterScores}
-        {strategy}
-        {bucketCount}
-        {progress}
-        {playing}
-        {speedMs}
-        {datasetId}
-        {datasetOptions}
-        {seed}
-        {hoveredId}
-        {selectedId}
-        onPlayPause={handlePlayPause}
-        onScrub={handleScrub}
-        onSpeedChange={handleSpeedChange}
-        onDatasetChange={handleDatasetChange}
-        onSeedChange={applyNewSeed}
-        onShuffleSeed={handleShuffleSeed}
-        onHover={(id) => (hoveredId = id)}
-        onSelect={(id) => (selectedId = id)}
-      />
-
-      <div class="details-grid">
-        <RankedFoodList
-          {ranked}
-          {currentScores}
+        <StrategySelector
           {strategy}
+          {bucketCount}
+          onSelectStrategy={handleSelectStrategy}
+          onBucketCountChange={handleBucketCountChange}
+        />
+
+        <p class="tech-nudge">
+          Curious how the math and guarantees work under the hood?
+          <a href="#technical">Read the Technical Deep-Dive →</a>
+        </p>
+      </section>
+
+      <section id="demo" class="pitch-section">
+        <div class="section-head">
+          <span class="section-eyebrow">03 · Live Demo</span>
+          <h2 class="section-title">Watch a crowded Beli list open up</h2>
+          <p class="section-lead">
+            Pick a diner preset below, hit <strong>Animate</strong> (or drag the slider), and click any
+            restaurant dot or row to follow how its score moves without changing its rank.
+          </p>
+        </div>
+
+        <FoodFlowChart
+          {ranked}
+          {beforeScores}
+          {currentScores}
+          {afterScores}
+          {strategy}
+          {bucketCount}
+          {progress}
+          {playing}
+          {speedMs}
+          {datasetId}
+          {datasetOptions}
+          {seed}
           {hoveredId}
           {selectedId}
+          onPlayPause={handlePlayPause}
+          onScrub={handleScrub}
+          onSpeedChange={handleSpeedChange}
+          onDatasetChange={handleDatasetChange}
+          onSeedChange={applyNewSeed}
+          onShuffleSeed={handleShuffleSeed}
           onHover={(id) => (hoveredId = id)}
           onSelect={(id) => (selectedId = id)}
         />
 
-        <ImpactSummary
-          {ranked}
-          {beforeScores}
-          {currentScores}
-          {strategy}
-          {progress}
-          {hoveredId}
-          {selectedId}
-          onSelectStrategy={handleSelectStrategy}
-        />
-      </div>
-    </section>
+        <div class="details-grid">
+          <RankedFoodList
+            {ranked}
+            {currentScores}
+            {strategy}
+            {hoveredId}
+            {selectedId}
+            onHover={(id) => (hoveredId = id)}
+            onSelect={(id) => (selectedId = id)}
+          />
 
-    <ImpactPitchSection />
+          <ImpactSummary
+            {ranked}
+            {beforeScores}
+            {currentScores}
+            {strategy}
+            {progress}
+            {hoveredId}
+            {selectedId}
+            onSelectStrategy={handleSelectStrategy}
+          />
+        </div>
+      </section>
+
+      <ImpactPitchSection />
+    </div>
   {/if}
 </main>
 

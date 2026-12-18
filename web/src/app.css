@@ -49,16 +49,26 @@ body {
 }
 
 #app {
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 20px 72px;
+  width: 100%;
+  min-height: 100vh;
 }
 
 main {
-  display: grid;
-  gap: 44px;
-  padding-top: 24px;
+  display: block;
   min-width: 0;
+}
+
+.page-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 20px 72px;
+  display: grid;
+  gap: 48px;
+  min-width: 0;
+}
+
+.page-container.tech-container {
+  padding-top: 28px;
 }
 
 .pitch-section {
@@ -218,12 +228,12 @@ input[type='range']::-moz-range-thumb {
 }
 
 @media (max-width: 640px) {
-  #app {
-    padding: 0 12px 48px;
+  .page-container {
+    padding: 28px 12px 48px;
+    gap: 28px;
   }
-  main {
-    gap: 24px;
-    padding-top: 14px;
+  .page-container.tech-container {
+    padding-top: 16px;
   }
   .pitch-section {
     gap: 12px;

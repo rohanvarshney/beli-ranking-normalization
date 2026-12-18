@@ -5,7 +5,7 @@
   export type AppPage = 'home' | 'technical';
 
   type Props = {
-    activeSection: PitchChapterId;
+    activeSection: PitchChapterId | null;
     activePage: AppPage;
   };
 
@@ -75,15 +75,17 @@
     position: sticky;
     top: 0;
     z-index: 30;
-    margin: 0 -20px;
+    width: 100%;
     padding: 10px 20px;
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    background: rgba(250, 248, 244, 0.9);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    background: rgba(250, 248, 244, 0.86);
     border-bottom: 1px solid var(--border);
   }
 
   .nav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -199,7 +201,6 @@
 
   @media (max-width: 640px) {
     .pitch-nav {
-      margin: 0 -12px;
       padding: 8px 12px;
     }
 
